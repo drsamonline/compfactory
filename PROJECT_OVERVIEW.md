@@ -8,6 +8,16 @@ there is no linking, only process boundaries.
 
 ---
 
+## 4b. Who reads what
+
+The format boundaries between members — and the handoff rule that a member which
+cannot read a file names the one that can — live in one page:
+**[`docs/FLEET.md`](docs/FLEET.md)**.
+
+It is canonical. When it disagrees with a member's README, one of them is wrong and
+both are corrected in the same commit. It exists because a table published in smlz
+1.34.0 claimed ziptastic reads 7z and XZ, which it does not: ziptastic reads `.dr`.
+
 ## 5. Hard Rules (Global — Apply Everywhere)
 
 These rules apply across all six repos. Violating any of them breaks the
