@@ -15,7 +15,7 @@ page is wrong and should be corrected in the same commit as the code.
 | **lexora** | the text canonicaliser — canonical text, byte-exact recovery | text | canonical text plus a recovery sidecar |
 | **compfactory** | the development workspace | — | — |
 | **smlz** | the browser archive tool — no binary, no network, no CDN | ZIP, TAR, TAR.GZ, GZIP, raw and wrapped DEFLATE; detects a dozen more | ZIP, TAR, TAR.GZ, GZIP, DEFLATE |
-| **a2z** | the browser front end — convert, compress, minify, unpack, inspect | what its page offers, plus `.dr` through ziptastic's WebAssembly build | the same |
+| **a2z** | the browser front end — convert, compress, minify, unpack, inspect | what its page offers, plus `.dr` through ziptastic's WebAssembly build (vendored, fetched on demand) | the same |
 
 ## Who reads what
 
@@ -24,7 +24,7 @@ A format is read by exactly one member, and the others say so out loud.
 | Format | Read by | Not by |
 |---|---|---|
 | ZIP, TAR, TAR.GZ, GZIP, DEFLATE | **smlz** (browser), **kosh** (CLI) | — |
-| `.dr` (CHCE) | **ziptastic**; **a2z** in a browser, through ziptastic's WebAssembly build | smlz — it recognises the magic and stops |
+| `.dr` (CHCE) | **ziptastic**; **a2z** in a browser, through ziptastic's WebAssembly build — shipped in ziptastic v1.5.0 and landed in a2z as phase-8 | smlz — it recognises the magic and stops |
 | `.hzpkg` | **heavenzip** | everyone else — the format has no magic bytes, so detection is impossible by design |
 | `.kosh` | **kosh** | everyone else |
 | `.tar.xz`, `.tar.bz2`, `.tar.zst` | **kosh**, with Python's own decoders | smlz — no binary decoders |
@@ -54,9 +54,11 @@ There are two browser members and they are not the same product:
 - **smlz** ships no binary. One page, one engine, the platform's own codec, nothing
   fetched at run time, a 192 KB shell. Its value is that you can read the file you
   are running.
-- **a2z** may host codecs. It fetches ziptastic's WebAssembly glue only when someone
-  asks to decode a `.dr`, so "makes no network request" holds until it is asked, and
-  `available()` answers without touching the network.
+- **a2z** hosts the codec. ziptastic v1.5.0 compiles to `wasm32` and exposes
+  `zt_compress` / `zt_decompress`; a2z vendors that build (2.1 MB wasm, 58 KB glue) and
+  fetches it only when someone asks to decode a `.dr`, so "makes no network request"
+  holds until it is asked, and `available()` answers without touching the network. A
+  decoded `.dr` is verified block by block against the engine's own SHA-256s.
 
 Putting a `.wasm` in smlz would mean a binary in a page whose promise is that it is
 one readable file, a shell budget that no longer fits, and a second, slower answer
@@ -74,4 +76,5 @@ to a question a2z already answers.
 | smlz | `PROJECT_OVERVIEW.md` |
 | a2z | `PROJECT_OVERVIEW.md` |
 
-Last reviewed: 2026-11-30, against smlz 1.34.1.
+Last reviewed: 2026-11-30, against smlz 1.34.2, ziptastic 1.5.0 (WebAssembly shipped)
+and a2z phase-8 (the module landed).
