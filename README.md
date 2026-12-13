@@ -2,7 +2,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="compfactory — The development workspace for the CHCE multi-repository project." width="100%">
+  <img src="assets/readme/card.svg" alt="compfactory: The development workspace for the CHCE multi-repository project." width="100%">
 </p>
 <!-- visual:end -->
 
