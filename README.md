@@ -10,17 +10,17 @@
 
 ![Screenshot](docs/shot.png)
 Development workspace for the **CHCE** multi-repo compression project — the repository that
-coordinates `ziptastic`, `heavenzip`, the shared compression sources (`HCS`) and the workbench
-(`kosh`) rather than shipping an app of its own. Four repositories and this coordinator; there is no
-fifth. `preflate` is not a repository: it lives inside ziptastic as
-`src/precompressors/preflate_wrap.cpp`.
+coordinates `HCS`, `ziptastic`, `heavenzip`, `kosh`, `lexora`, `smlz` and `a2z` rather than shipping
+an app of its own. Eight repositories in all, this coordinator included; `preflate` is not a
+repository: it lives inside ziptastic as `src/precompressors/preflate_wrap.cpp`.
 
 ## What this repository is for
 
-CHCE (Holistic Compression Sources) is six things that have to agree: a source vault (`HCS`), the
+CHCE (Holistic Compression Sources) is eight things that have to agree: a source vault (`HCS`), the
 engine built from it (`ziptastic`), the orchestrator that chains prebuilt binaries (`heavenzip`), the
 file workbench that does everything around the engine (`kosh`), the text canonicaliser that runs
-before compression and guarantees byte-exact recovery (`lexora`), and this coordinator. It holds the
+before compression and guarantees byte-exact recovery (`lexora`), the browser front door (`smlz`),
+the browser reader (`a2z`), and this coordinator. It holds the
 phase plan, the hard rules all of them follow, and the per-repo agent prompts that keep the work in
 order.
 
