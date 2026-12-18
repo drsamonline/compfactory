@@ -1,6 +1,6 @@
-Reverse: `heavenzip decompress report.pdf.hzpkg` reads the manifest, runs
-`ziptastic -d` then `preflate --reverse`, restores `report.pdf`
-bit-exactly.
+Reverse a chained archive: `heavenzip decompress report.pdf.hzpkg` reads the manifest,
+runs the recorded steps in reverse — for `max-deflate`, `xz -d`, then `srep -d` if
+present, then `precomp -r` — and restores `report.pdf` bit-exactly.
 
 **Key insight:** heavenzip never opens a compressor. It just spawns
 processes. That is why it can be GPL-safe even while spawning GPL tools:
