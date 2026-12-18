@@ -72,9 +72,9 @@ to a question a2z already answers.
 | ziptastic | `PROJECT_OVERVIEW.md` |
 | heavenzip | `PROJECT_OVERVIEW.md` |
 | kosh | `PROJECT_OVERVIEW.md` |
-| lexora | `README.md` |
+| lexora | `PROJECT_OVERVIEW.md` |
 | smlz | `PROJECT_OVERVIEW.md` |
 | a2z | `PROJECT_OVERVIEW.md` |
 
-Last reviewed: 2026-11-30, against smlz 1.34.2, ziptastic 1.5.0 (WebAssembly shipped)
+Last reviewed: 2026-12-18, against smlz 1.34.2, ziptastic 1.5.0 (WebAssembly shipped)
 and a2z phase-8 (the module landed).
