@@ -70,7 +70,7 @@ and non-negotiable.
 | `HCS` | **PolyForm Noncommercial 1.0.0** | A mirror. Its own licence covers the catalogue and tooling; the code under `old/` keeps its own terms, which the PolyForm terms cannot relicense. |
 | `ziptastic` | **MIT** | Permissive, matching the sources it links. A permissive licence is what lets the single binary be a drop-in. |
 | `heavenzip` | **MIT** | Same, and it links nothing. |
-| `compfactory` | **MIT** | Same. |
+| `compfactory` | **PolyForm Noncommercial 1.0.0** | The workspace; matches `LICENSE`. |
 | `kosh` | **MIT** | Python front end; MIT keeps it installable next to anything. |
 | `lexora` | **PolyForm Noncommercial 1.0.0** | Owner decision, [ADR-0009](https://github.com/drsamonline/lexora/blob/main/docs/ADR/ADR-0009-license-polyform-noncommercial.md), superseding an earlier MIT position (ADR-0006). Source-available, not OSI-approved; the `Required Notice:` line travels with every distribution. |
 | `awesome-compressor` (future) | CC0 | A catalog should be freely forkable. |
